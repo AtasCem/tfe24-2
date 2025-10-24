@@ -4,6 +4,9 @@
 #include "CLI/CLI.hpp"
 #include "config.h"
 
+#include "point.hpp"
+#include "point.hpp"
+
 auto main(int argc, char **argv) -> int
 {
     /**
@@ -28,7 +31,16 @@ auto main(int argc, char **argv) -> int
      */
     fmt::print("Hello, {}!\n", app.get_name());
 
-    /* INSERT YOUR CODE HERE */
+    Point p1(2, 3);     // Erzeugen eines Punktes (2, 3)
+    p1.print();         // Ausgabe: (2, 3)
+
+    p1.move(1, -1);     // Verschiebe um (1, -1)
+    p1.print();         // Ausgabe: (3, 2)
+
+    Point p2;           // Standardkonstruktor -> (0, 0)
+    p2.print();         // Ausgabe: (0, 0)
+
+    fmt::print("Distance between points: {:.2f}\n", p1.distance_to(p2));
 
     return 0; /* exit gracefully*/
 }
