@@ -1,3 +1,4 @@
+// ...existing code...
 #include <fmt/chrono.h>
 #include <fmt/format.h>
 
@@ -5,6 +6,7 @@
 
 #include "CLI/CLI.hpp"
 #include "config.h"
+#include "point.hpp"
 
 // for convenience
 using json = nlohmann::json;
@@ -35,5 +37,23 @@ auto main(int argc, char **argv) -> int
 
     /* INSERT YOUR CODE HERE */
 
+
+    Point<int> pi{1, 2};
+    fmt::print("Point<int>: {}\n", pi);
+
+    pi.move(3, -1);
+    fmt::print("Nach move: {}\n", pi);
+
+    Point<double> pd{2.5, -1.25};
+    fmt::print("Point<double>: {}\n", pd);
+
+    auto dist = pd.distance_to(Point<double>{0.0, 0.0});
+    fmt::print("Entfernung zu Ursprung: {:.6f}\n", dist);
+
+
+    auto scaled = pd * 2; // erzeugt Point<std::common_type_t<double,int>>
+    fmt::print("Skalierter Punkt: {}\n", scaled);
+
     return 0; /* exit gracefully*/
 }
+// ...existing code...
