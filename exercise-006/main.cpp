@@ -33,26 +33,40 @@ auto main(int argc, char **argv) -> int
      * it is much more convenient than std::cout and printf
      * More info at https://fmt.dev/latest/api.html
      */
-    fmt::print("Hello, {}!\n", app.get_name());
+    fmt::print("Hello, {}!\n\n", app.get_name());
 
     /* INSERT YOUR CODE HERE */
 
-
+    fmt::print("\033[1;4;32mDemonstration der Point<T> Klasse mit Integer:\033[0m\n");
     Point<int> pi{1, 2};
-    fmt::print("Point<int>: {}\n", pi);
+    fmt::print("Integer Point: {}\n", pi);
 
     pi.move(3, -1);
-    fmt::print("Nach move: {}\n", pi);
+    fmt::print("Integer Point nach move mit (3, -1): {}\n", pi);
+
+    auto dist_i = pi.distance_to(Point<int>{0, 0});
+    fmt::print("Entfernung vom Integer Point zum Ursprung: {:.6f}\n\n", dist_i);
+
+    fmt::print("\033[1;4;32m-------------------------------------------------------------\033[0m\n\n");
+
+    fmt::print("\033[1;4;32mDemonstration der Point<T> Klasse mit Double:\033[0m\n");
 
     Point<double> pd{2.5, -1.25};
-    fmt::print("Point<double>: {}\n", pd);
+    fmt::print("Double Point: {}\n", pd);
 
-    auto dist = pd.distance_to(Point<double>{0.0, 0.0});
-    fmt::print("Entfernung zu Ursprung: {:.6f}\n", dist);
+    pd.move(1.5, -0.75);
+    fmt::print("Double Point nach move mit (1.5, -0.75): {}\n", pd);
+
+    auto dist_d = pd.distance_to(Point<double>{0.0, 0.0});
+    fmt::print("Entfernung vom Double Point zum Ursprung: {:.6f}\n\n", dist_d);
+
+    fmt::print("\033[1;4;32m-------------------------------------------------------------\033[0m\n\n");
 
 
-    auto scaled = pd * 2; // erzeugt Point<std::common_type_t<double,int>>
-    fmt::print("Skalierter Punkt: {}\n", scaled);
+    fmt::print("\033[1;4;32mDemonstration der Skalar-Multiplikation:\033[0m\n");
+
+    auto scaled = pd * 2;
+    fmt::print("Skalierter Punkt (Multiplikation vom Double Point mit einem Integer): {}\n", scaled);
 
     return 0; /* exit gracefully*/
 }
